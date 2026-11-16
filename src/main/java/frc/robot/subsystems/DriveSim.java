@@ -37,7 +37,7 @@ public class DriveSim extends SubsystemBase {
 
   @Override
   public void periodic() {
-    driveSim.update(.001);
+    driveSim.update(.02);
     Logger.recordOutput("Drive/Pose", driveSim.getPose());
     Logger.recordOutput("Drive/LeftVelocity", driveSim.getLeftVelocityMetersPerSecond());
     Logger.recordOutput("Drive/RightVelocity", driveSim.getRightVelocityMetersPerSecond());
