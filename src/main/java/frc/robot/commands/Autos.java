@@ -15,7 +15,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 public final class Autos {
   /** Example static factory for an autonomous command. */
   private static Command spin180 (DriveSim drive) {
-return Commands.run(() -> drive.tankDrive(0.5,-0.5), drive).withTimeout (1.225);
+return Commands.run(() -> drive.tankDrive(0.5,-0.5), drive).withTimeout (1.2197);
 }
 
   public static Command leaveAuto(DriveSim drive) {
@@ -27,7 +27,7 @@ return Commands.run(() -> drive.tankDrive(0.5,-0.5), drive).withTimeout (1.225);
     Commands.sequence(
       Commands.parallel(
         Commands.runEnd(() -> intake.setIntakePower(0.5), () -> intake.setIntakePower(0), intake).withTimeout(4),
-        Commands.run(() -> drive.tankDrive(0.5,0.5), drive).withTimeout(3)
+        Commands.runEnd(() -> drive.tankDrive(0.5,0.5), () -> drive.tankDrive(0, 0),drive).withTimeout(3)
       ),
       spin180(drive), leaveAuto(drive)
     );
