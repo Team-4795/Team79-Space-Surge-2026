@@ -51,13 +51,13 @@ public class RobotContainer {
     // m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
     drive.setDefaultCommand(
       Commands.run(
-        () -> drive.arcadeDrive(-driverController.getLeftY(), -driverController.getRightX()), 
+        () -> drive.arcadeDrive(driverController.getRightX(), driverController.getLeftY()), 
         drive
       )
     );
 
-    shooter.setDefaultCommand(Commands.run(() -> shooter.setShooterPower(0)));
-    intake.setDefaultCommand(Commands.run(() -> intake.setIntakePower(0)));
+    shooter.setDefaultCommand(Commands.run(() -> shooter.setShooterPower(0),shooter));
+    intake.setDefaultCommand(Commands.run(() -> intake.setIntakePower(0),intake));
 
     driverController.leftBumper().whileTrue(SubsystemCommands.spinShooter(shooter));
     driverController.leftTrigger().whileTrue(SubsystemCommands.reverseShooter(shooter));
