@@ -7,16 +7,16 @@ import frc.robot.subsystems.Shooter;
 
 public class SubsystemCommands {
     public static Command spinShooter(Shooter shooter) {
-        return Commands.run(() -> shooter.setShooterPower(1));
+        return Commands.run(() -> shooter.setShooterPower(1),shooter);
     }
     public static Command reverseShooter(Shooter shooter) {
-        return Commands.run(() -> shooter.setShooterPower(-1));
+        return Commands.run(() -> shooter.setShooterPower(-1),shooter);
     }
 
     public static Command spinIntake(Intake intake) {
-        return Commands.run(() -> intake.setIntakePower(1));
+        return Commands.run(() -> intake.setIntakePower(1),intake);
     }
     public static Command reverseIntake(Intake intake) {
-        return Commands.run(() -> intake.setIntakePower(-1));
+        return Commands.run(() -> intake.setIntakePower(-1),intake);
     }
 }
