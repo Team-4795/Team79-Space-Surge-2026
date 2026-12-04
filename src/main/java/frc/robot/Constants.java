@@ -22,6 +22,6 @@ public final class Constants {
     public static final int shooterMotorID = 0;
   }
   public static class IntakeConstants {
-    public static final int intakeMotorID = 1;
+    public static final int intakeMotorID = 4;
   }
 }
