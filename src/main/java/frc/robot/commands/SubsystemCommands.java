@@ -14,9 +14,9 @@ public class SubsystemCommands {
     }
 
     public static Command spinIntake(Intake intake) {
-        return Commands.run(() -> intake.setIntakePower(7),intake);
+        return Commands.run(() -> intake.setIntakePower(1),intake);
     }
     public static Command reverseIntake(Intake intake) {
-        return Commands.run(() -> intake.setIntakePower(-5),intake);
+        return Commands.run(() -> intake.setIntakePower(-1),intake);
     }
 }

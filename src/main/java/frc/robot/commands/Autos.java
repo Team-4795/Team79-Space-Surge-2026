@@ -17,11 +17,11 @@ public final class Autos {
   }
 
   public static Command leaveAuto(Drive drive) {
-    return Commands.run(() -> drive.tankDrive(0.5,0.5), drive).withTimeout(3);
+    return Commands.run(() -> drive.arcadeDrive(0,0.75), drive).withTimeout(1.8);
   }
 
   public static Command shooterAuto(Drive drive, Shooter shooter) {
-    return Commands.sequence(SubsystemCommands.spinShooter(shooter).withTimeout(5),
+    return Commands.sequence(SubsystemCommands.spinShooter(shooter).withTimeout(3),
      leaveAuto(drive));
   }
 

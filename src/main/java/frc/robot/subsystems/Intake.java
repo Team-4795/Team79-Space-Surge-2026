@@ -10,6 +10,6 @@ public class Intake extends SubsystemBase{
     private MotorController intakeMotor = new PWMTalonSRX(IntakeConstants.intakeMotorID);
 
     public void setIntakePower(double speed) {
-        intakeMotor.setVoltage(speed);
+        intakeMotor.set(speed);
     }
 }
